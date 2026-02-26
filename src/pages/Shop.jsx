@@ -22,7 +22,7 @@ export default function Shop() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
-      <h1 className="font-heading text-4xl font-black text-bark mb-6">All Products</h1>
+      <h1 className="font-heading text-3xl sm:text-4xl font-black text-bark mb-6">All Products</h1>
 
       {/* Search bar */}
       <input

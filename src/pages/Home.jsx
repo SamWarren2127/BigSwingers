@@ -10,7 +10,7 @@ export default function Home() {
     <div>
       {/* Hero */}
       <section
-        className="text-white py-36 px-6 text-center relative overflow-hidden"
+        className="text-white py-24 sm:py-36 px-6 text-center relative overflow-hidden"
         style={{
           backgroundImage: 'url(https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=1920&q=80)',
           backgroundSize: 'cover',
@@ -22,8 +22,8 @@ export default function Home() {
 
         {/* Content sits above the overlay */}
         <div className="relative z-10">
-          <h1 className="font-heading text-6xl font-black mb-4 tracking-tight drop-shadow-lg">Elevate Your Game</h1>
-          <p className="text-xl text-forest-200 mb-8 max-w-xl mx-auto drop-shadow">
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-black mb-4 tracking-tight drop-shadow-lg">Elevate Your Game</h1>
+          <p className="text-lg sm:text-xl text-forest-200 mb-8 max-w-xl mx-auto drop-shadow">
             Premium golf equipment for every level of player. Drivers, irons, putters &amp; more.
           </p>
           <Link

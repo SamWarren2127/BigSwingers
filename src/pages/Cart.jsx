@@ -114,72 +114,72 @@ export default function Cart() {
         {cartItems.map((item) => (
           <div
             key={item.id}
-            className="flex items-center gap-4 bg-white rounded-xl shadow p-4"
+            className="bg-white rounded-xl shadow p-4"
           >
-            {/* Image */}
-            <img
-              src={item.image}
-              alt={item.name}
-              className="w-20 h-20 object-cover rounded-lg flex-shrink-0"
-            />
-
-            {/* Info */}
-            <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-gray-800 truncate">{item.name}</h3>
-              <p className="text-gray-500 text-sm">{item.brand}</p>
-              <p className="text-forest-600 font-bold mt-1">${item.price.toFixed(2)}</p>
-            </div>
-
-            {/* Qty controls */}
-            <div className="flex items-center gap-2">
+            {/* Top row: image + info */}
+            <div className="flex items-start gap-4">
+              <img
+                src={item.image}
+                alt={item.name}
+                className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg flex-shrink-0"
+              />
+              <div className="flex-1 min-w-0">
+                <h3 className="font-semibold text-gray-800 truncate">{item.name}</h3>
+                <p className="text-gray-500 text-sm">{item.brand}</p>
+                <p className="text-forest-600 font-bold mt-1">${item.price.toFixed(2)}</p>
+              </div>
+              {/* Remove — top right on all sizes */}
               <button
-                onClick={() => updateQty(item.id, item.qty - 1)}
-                className="w-8 h-8 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 flex items-center justify-center font-bold"
+                onClick={() => removeFromCart(item.id)}
+                className="text-red-400 hover:text-red-600 text-xl flex-shrink-0"
+                aria-label="Remove item"
               >
-                −
-              </button>
-              <span className="w-6 text-center font-semibold">{item.qty}</span>
-              <button
-                onClick={() => updateQty(item.id, item.qty + 1)}
-                className="w-8 h-8 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 flex items-center justify-center font-bold"
-              >
-                +
+                ×
               </button>
             </div>
 
-            {/* Line total */}
-            <span className="w-20 text-right font-semibold text-gray-800">
-              ${(item.price * item.qty).toFixed(2)}
-            </span>
-
-            {/* Remove */}
-            <button
-              onClick={() => removeFromCart(item.id)}
-              className="text-red-400 hover:text-red-600 text-xl ml-2"
-              aria-label="Remove item"
-            >
-              ×
-            </button>
+            {/* Bottom row: qty controls + line total */}
+            <div className="flex items-center justify-between mt-3 pl-20 sm:pl-24">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => updateQty(item.id, item.qty - 1)}
+                  className="w-8 h-8 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 flex items-center justify-center font-bold"
+                >
+                  −
+                </button>
+                <span className="w-6 text-center font-semibold">{item.qty}</span>
+                <button
+                  onClick={() => updateQty(item.id, item.qty + 1)}
+                  className="w-8 h-8 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 flex items-center justify-center font-bold"
+                >
+                  +
+                </button>
+              </div>
+              <span className="font-semibold text-gray-800">
+                ${(item.price * item.qty).toFixed(2)}
+              </span>
+            </div>
           </div>
         ))}
       </div>
 
       {/* Summary */}
-      <div className="mt-8 bg-gray-50 rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <p className="text-gray-400 text-sm">Order Total</p>
-          <p className="font-heading text-4xl font-black text-forest-600">${cartTotal.toFixed(2)}</p>
-        </div>
-        <div className="flex gap-3">
-          <button
-            onClick={clearCart}
-            className="border border-sand-400 text-gray-500 hover:bg-sand-300 px-5 py-2 rounded-lg font-medium transition-colors"
-          >
-            Clear Cart
-          </button>
-          {checkoutError && (
-            <p className="text-red-500 text-sm text-center">{checkoutError}</p>
-          )}
+      <div className="mt-8 bg-gray-50 rounded-xl p-6 flex flex-col gap-4">
+        {checkoutError && (
+          <p className="text-red-500 text-sm">{checkoutError}</p>
+        )}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-gray-400 text-sm">Order Total</p>
+            <p className="font-heading text-4xl font-black text-forest-600">${cartTotal.toFixed(2)}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={clearCart}
+              className="border border-sand-400 text-gray-500 hover:bg-sand-300 px-5 py-2 rounded-lg font-medium transition-colors"
+            >
+              Clear Cart
+            </button>
           {isLoggedIn ? (
             <button
               className="bg-forest-600 hover:bg-forest-500 disabled:bg-forest-300 text-white font-semibold px-8 py-2 rounded-lg transition-colors flex items-center gap-2"
@@ -207,5 +207,6 @@ export default function Cart() {
         </div>
       </div>
     </div>
+  </div>
   );
 }

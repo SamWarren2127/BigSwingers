@@ -20,7 +20,7 @@ export default function ProductDetail() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-12">
+    <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
       <Link to="/shop" className="text-forest-600 hover:text-sand-600 transition-colors text-sm mb-8 inline-block">
         ← Back to Shop
       </Link>
